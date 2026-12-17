@@ -111,7 +111,7 @@ resource "aws_instance" "public_instance" {
     ami = var.ami
     instance_type = var.instance_type
     key_name = var.key_name 
-    count  = 2
+    count = 2
     vpc_security_group_ids = [aws_security_group.sg.id]
     subnet_id = aws_subnet.public_subnet.id 
     associate_public_ip_address = true
@@ -136,5 +136,5 @@ resource "aws_instance" "private_instance" {
     tags = {
         Name = "private_instance"
     }
-    
+
 }
